@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+# Temp / cache / backup
+*.log
+*.tmp
+*.bak
+*.orig
+__pycache__/
+*.pyc
+node_modules/
+.cache/
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.*
+# Claude Code local
+.claude/
