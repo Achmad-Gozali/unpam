@@ -67,6 +67,10 @@ def run():
         # 6) checkout/invoice: <main> diisi JS -> cadangkan tinggi agar footer tidak melompat (CLS)
         if f in ('checkout.html', 'invoice.html'):
             t = re.sub(r'<main id="main"(?![^>]*style=)', '<main id="main" style="min-height:100vh"', t, count=1)
+        # 7) tentang-kami: nomor langkah dihapus; padding-top kartu +44px menggantikan tinggi badge agar ukuran/posisi kartu tak berubah
+        if f == 'tentang-kami.html':
+            t = re.sub(r'<span aria-label="Langkah \d" class="ut-step-no">\d</span>', '', t)
+            t = t.replace('<div class="ut-card--why ut-card--step">', '<div class="ut-card--why ut-card--step" style="padding-top:112px">')
         if t != o:
             open(f, 'w', encoding='utf8', newline='').write(t); changed += 1
     print('optimize_html:', changed, 'file diubah')
