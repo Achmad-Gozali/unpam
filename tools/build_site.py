@@ -16,7 +16,8 @@ SRC = os.environ.get('REF_URL', 'http://127.0.0.1:8000')
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA = json.load(open(os.path.join(OUT, 'tools', 'data.json'), encoding='utf8'))
 
-SCRIPTS = ['ui', 'app', 'hero-tint', 'pages', 'i18n']
+# CSS/JS dibundel oleh tools/bundle.py (site.<hash>.css / site.<hash>.js); HTML cukup menunjuk site.css / site.js,
+# lalu pasca-proses (tools/optimize_html.py + fa_subset.py + bundle.py) menyisipkan nama berhash.
 
 LEGACY = {old: d['slug'] for d in DATA['destinations'] for old in json.loads(d['legacy_slugs'] or '[]')}
 
@@ -48,7 +49,7 @@ def map_path(path):
     m = re.match(r'build/assets/(.*\.(?:woff2|woff))$', p)
     if m: return 'assets/fonts/' + re.sub(r'-[A-Za-z0-9_]{8}(\.woff2?)$', lambda x: x.group(1), m.group(1))
     if p.startswith('images/'): return 'assets/' + p
-    if p == 'favicon.ico': return 'assets/images/logo/logo-unpam-sm.webp'
+    if p == 'favicon.ico': return 'assets/images/logo/logo-unpam-xs.webp'
     return None
 
 
@@ -127,18 +128,11 @@ def transform(html, name, depth_assets=True):
     for t in head.find_all('meta', attrs={'name': 'csrf-token'}): t.decompose()
     for t in soup.find_all('script', attrs={'type': 'module'}): t.decompose()
     for t in soup.find_all('link', attrs={'rel': 'stylesheet'}): t.decompose()
-    for css in ['fonts', 'fa', 'base', 'app'][::-1]:
-        head.append(soup.new_tag('link', rel='stylesheet', href=f'assets/css/{css}.css'))
-    # urutan: fonts, fa, base, app
-    links = head.find_all('link', attrs={'rel': 'stylesheet'})
-    for l in links: l.extract()
-    for css in ['fonts', 'fa', 'base', 'app']:
-        head.append(soup.new_tag('link', rel='stylesheet', href=f'assets/css/{css}.css'))
-    for js in SCRIPTS:
-        sc = soup.new_tag('script', src=f'assets/js/{js}.js'); sc['defer'] = ''
-        soup.body.append(sc)
+    head.append(soup.new_tag('link', rel='stylesheet', href='assets/css/site.css'))
+    sc = soup.new_tag('script', src='assets/js/site.js'); sc['defer'] = ''
+    soup.body.append(sc)
     # favicon
-    for l in head.find_all('link', attrs={'rel': 'icon'}): l['href'] = 'assets/images/logo/logo-unpam-sm.webp'
+    for l in head.find_all('link', attrs={'rel': 'icon'}): l['href'] = 'assets/images/logo/logo-unpam-xs.webp'
     # input CSRF
     for i in soup.find_all('input', attrs={'name': '_token'}): i.decompose()
     for i in soup.find_all('input', attrs={'name': '_method'}): i.decompose()
@@ -289,6 +283,10 @@ def main():
     finish(soup, '404.html'); names.append('404.html')
     prune_broken_links(names)
     print(len(names), 'halaman dibangun')
+    # pasca-proses performa: HTML -> aset bundel berhash (urutan penting: optimize_html -> fa_subset -> bundle)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import optimize_html, fa_subset, bundle
+    optimize_html.run(); fa_subset.main(); bundle.main()
 
 
 if __name__ == '__main__':

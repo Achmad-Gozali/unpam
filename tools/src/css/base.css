@@ -241,3 +241,6 @@ textarea.form-control { min-height: 2.65em; }
 ::-webkit-datetime-edit-fields-wrapper, ::-webkit-datetime-edit-text, ::-webkit-datetime-edit-minute, ::-webkit-datetime-edit-hour-field,
 ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-year-field { padding: 0; }
 ::-webkit-date-and-time-value { min-height: 1.5em; text-align: inherit; }
+
+/* Perf: izinkan width/height atribut sebagai rasio aspek tanpa memaksa tinggi (specificity 0 → aturan CSS lain tetap menang) */
+:where(img[width][height]){height:auto}

@@ -60,7 +60,16 @@
                 tint.dataset.tint = rgb.join(',') + ' / ' + a.toFixed(2);
             } catch (e) { /* canvas tercemar: pakai tint netral */ }
         };
-        if (img.complete && img.naturalWidth) run(); else img.addEventListener('load', run, { once: true });
+        // slide aktif dianalisis langsung; slide lain ditunda (±5 dtk, atau saat slide jadi aktif) agar decode gambar besar tidak memblokir main thread saat load
+        let done = false;
+        const once = () => { if (!done) { done = true; run(); } };
+        const go = () => {
+            if (slide.classList.contains('is-active')) return once();
+            const t = setTimeout(once, 5000);
+            new MutationObserver((m, o) => { if (slide.classList.contains('is-active')) { clearTimeout(t); o.disconnect(); once(); } })
+                .observe(slide, { attributes: true, attributeFilter: ['class'] });
+        };
+        if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
