@@ -84,7 +84,7 @@
         }).observe(document.body, { childList: true, subtree: true });
     }
     var s = document.createElement('script');
-    s.src = 'assets/js/i18n-en.js';
+    s.src = '/assets/js/i18n-en.js';
     s.onload = function () { dict = window.UT_EN || {}; run(); };
     document.head.appendChild(s);
 })();

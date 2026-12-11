@@ -5,7 +5,10 @@
 (function () {
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+    // URL bersih: /open-trip, /bookings/<paket>, /checkout, /invoice ... (tanpa .html; .html tetap dikenali bila dibuka langsung)
+    var segs = location.pathname.replace(/\.html$/, '').split('/').filter(Boolean);
+    var page = segs.length ? segs[segs.length - 1] : 'index';
+    var section = segs.length > 1 ? segs[0] : '';
     var rp = function (n) { return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -122,7 +125,7 @@
             if (!total) {
                 if (!empty) {
                     empty = document.createElement('div'); empty.id = 'tripEmpty'; empty.className = 'empty-state';
-                    empty.innerHTML = '<i class="fa-solid fa-compass"></i><h3 class="h5">Belum ada trip yang cocok</h3><p class="text-muted">Coba ubah kata kunci, longgarkan rentang harga, atau hapus beberapa filter.</p><a href="open-trip.html" class="btn btn-primary" data-reset-all>Atur ulang filter</a>';
+                    empty.innerHTML = '<i class="fa-solid fa-compass"></i><h3 class="h5">Belum ada trip yang cocok</h3><p class="text-muted">Coba ubah kata kunci, longgarkan rentang harga, atau hapus beberapa filter.</p><a href="/open-trip" class="btn btn-primary" data-reset-all>Atur ulang filter</a>';
                     grid.parentElement.insertBefore(empty, pagerBox);
                 }
                 empty.classList.remove('d-none');
@@ -165,12 +168,12 @@
     })();
 
     // ======================================================================
-    // PEMESANAN (booking-<slug>.html)
+    // PEMESANAN (/bookings/<slug>)
     // ======================================================================
-    if (/^booking-/.test(page)) (function () {
+    if (section === 'bookings') (function () {
         var form = $('#bookingForm');
         if (!form) return;
-        var slug = page.replace(/^booking-/, '');
+        var slug = page;
         var p = new URLSearchParams(location.search);
         var sched = p.get('schedule'), people = parseInt(p.get('people'), 10);
         var radio = sched ? $('input[name="schedule_id"][value="' + CSS.escape(sched) + '"]', form) : null;
@@ -234,12 +237,12 @@
             };
             var s = seats(); s[chosen.value] = (s[chosen.value] || 0) + n; store.set('ut_seats', s);
             saveBooking(rec);
-            location.href = 'checkout.html?code=' + rec.code;
+            location.href = '/checkout?code=' + rec.code;
         });
     })();
 
     // ======================================================================
-    // CHECKOUT SIMULASI (checkout.html)
+    // CHECKOUT SIMULASI (/checkout)
     // ======================================================================
     var METHODS = [
         { group: 'Virtual Account', items: [
@@ -254,10 +257,10 @@
     function badge(st) { var s = STATUS[st] || STATUS.pending; return '<span class="st-badge ' + s[1] + '"><i class="fa-solid ' + s[2] + '"></i>' + s[0] + '</span>'; }
     function effStatus(b) { return b.status === 'pending' && new Date(b.expiresAt) < new Date() ? 'expired' : b.status; }
     function notFound(main, title) {
-        main.innerHTML = '<div class="container py-5 mt-5 text-center"><div class="empty-state"><i class="fa-solid fa-receipt"></i><h1 class="h3">' + title + '</h1><p class="text-muted">Pesanan disimpan di browser tempat kamu memesan. Pastikan kode benar dan gunakan browser yang sama.</p><a href="open-trip.html" class="btn btn-primary">Jelajahi Open Trip</a></div></div>';
+        main.innerHTML = '<div class="container py-5 mt-5 text-center"><div class="empty-state"><i class="fa-solid fa-receipt"></i><h1 class="h3">' + title + '</h1><p class="text-muted">Pesanan disimpan di browser tempat kamu memesan. Pastikan kode benar dan gunakan browser yang sama.</p><a href="/open-trip" class="btn btn-primary">Jelajahi Open Trip</a></div></div>';
     }
     function banner(title, sub) {
-        return '<section class="page-banner" style="padding-bottom:36px;background-image:url(\'assets/images/hero/detail.webp\')"><div class="container"><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">Pembayaran</li></ol></nav><h1>' + title + '</h1><p>' + sub + '</p></div></section>';
+        return '<section class="page-banner" style="padding-bottom:36px;background-image:url(\'/assets/images/hero/detail.webp\')"><div class="container"><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">Pembayaran</li></ol></nav><h1>' + title + '</h1><p>' + sub + '</p></div></section>';
     }
 
     if (page === 'checkout') (function () {
@@ -265,7 +268,7 @@
         var b = code && bookings()[code];
         if (!b) { main.innerHTML = banner('Pesanan tidak ditemukan', 'Kode pesanan tidak dikenali.'); notFound($('#main').appendChild(document.createElement('div')), 'Pesanan tidak ditemukan'); return; }
         var st = effStatus(b);
-        if (st === 'paid') { location.replace('invoice.html?code=' + b.code); return; }
+        if (st === 'paid') { location.replace('/invoice?code=' + b.code); return; }
         var fee = 0, chosen = null;
         var groupsHtml = METHODS.map(function (g) {
             return '<div class="fw-bold small text-uppercase text-muted mt-3 mb-2" style="letter-spacing:.1em">' + g.group + '</div><div class="row g-2">' + g.items.map(function (m) {
@@ -315,13 +318,13 @@
                 live.status = 'paid'; live.paidAt = new Date().toISOString();
                 live.payment = { method: chosen.value, label: chosen.dataset.label, fee: fee, ref: genCode('SIM') };
                 saveBooking(live);
-                location.href = 'invoice.html?code=' + live.code;
+                location.href = '/invoice?code=' + live.code;
             }, 900);
         });
     })();
 
     // ======================================================================
-    // INVOICE (invoice.html)
+    // INVOICE (/invoice)
     // ======================================================================
     if (page === 'invoice') (function () {
         var main = $('#main'), code = new URLSearchParams(location.search).get('code');
@@ -336,8 +339,8 @@
             : '<div class="status-panel st--pending"><div>' + badge('pending') + '</div><p class="mb-0">Selesaikan pembayaran sebelum ' + fmtDateTime(new Date(b.expiresAt)) + ' WIB agar kursi tetap tersimpan.</p></div>';
         main.innerHTML = '<div class="invoice-page"><div class="container py-5 mt-5">' +
             '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print"><div><h1 class="h3 mb-0">Invoice Pemesanan</h1><small class="text-muted">Simpan kode <strong>' + b.code + '</strong> untuk membuka invoice ini lagi (tersimpan di browser ini).</small></div>' +
-            '<div class="d-flex gap-2">' + (st === 'pending' ? '<a href="checkout.html?code=' + b.code + '" class="btn btn-primary"><i class="fa-solid fa-credit-card me-1"></i>Bayar sekarang</a>' : '') + '<button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Cetak / Simpan PDF</button></div></div>' +
-            '<article class="invoice"><header class="inv-head"><div><span class="brand on-dark brand--form"><span class="brand-logo"><img src="assets/images/logo/logo-unpam-xs.webp" alt="Logo Universitas Pamulang — UNPAM TRIP" width="1280" height="960"></span><span class="brand-name">UNPAM<small>TRIP</small></span></span><div class="small mt-2 opacity-75">Universitas Pamulang, Tangerang Selatan<br>halo@unpamtrip.com</div></div><div class="text-end"><div class="inv-title">INVOICE</div><div class="fw-bold">' + num + '</div></div></header>' +
+            '<div class="d-flex gap-2">' + (st === 'pending' ? '<a href="/checkout?code=' + b.code + '" class="btn btn-primary"><i class="fa-solid fa-credit-card me-1"></i>Bayar sekarang</a>' : '') + '<button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Cetak / Simpan PDF</button></div></div>' +
+            '<article class="invoice"><header class="inv-head"><div><span class="brand on-dark brand--form"><span class="brand-logo"><img src="/assets/images/logo/logo-unpam-xs.webp" alt="Logo Universitas Pamulang — UNPAM TRIP" width="1280" height="960"></span><span class="brand-name">UNPAM<small>TRIP</small></span></span><div class="small mt-2 opacity-75">Universitas Pamulang, Tangerang Selatan<br>halo@unpamtrip.com</div></div><div class="text-end"><div class="inv-title">INVOICE</div><div class="fw-bold">' + num + '</div></div></header>' +
             '<div class="inv-body">' + statusPanel + '<div class="row g-4 mb-4"><div class="col-sm-6"><div class="inv-label">Ditagihkan kepada</div><strong>' + esc(b.contact.name) + '</strong><br>' + esc(b.contact.email) + '<br>' + esc(b.contact.phone) + '</div>' +
             '<div class="col-sm-6 text-sm-end"><div class="inv-label">Detail</div>Kode pesanan: <strong>' + b.code + '</strong><br>Tanggal: ' + fmtDateTime(new Date(b.createdAt)) + '<br>' + (b.paidAt ? 'Dibayar: ' + fmtDateTime(new Date(b.paidAt)) + '<br>' : '') + (pay ? 'Metode: ' + esc(pay.label) + '<br>Ref: ' + pay.ref : '') + '</div></div>' +
             '<div class="table-responsive"><table class="table inv-table inv-stack align-middle"><thead><tr><th>Paket perjalanan</th><th class="text-end">Harga</th><th class="text-center">Peserta</th><th class="text-end">Subtotal</th></tr></thead><tbody><tr><td class="inv-pkg"><strong>' + esc(b.tripName) + '</strong><br><small class="text-muted">' + esc(b.meta) + '<br>Berangkat ' + esc(b.dateLabel) + '</small></td><td class="text-end" data-label="Harga / orang">' + rp(b.unit) + '</td><td class="text-center" data-label="Peserta">' + b.qty + '</td><td class="text-end" data-label="Subtotal">' + rp(b.total) + '</td></tr></tbody><tfoot>' +
@@ -345,7 +348,7 @@
             '</tfoot></table></div><div class="inv-label mt-3">Daftar peserta</div><ol class="mb-4">' + b.participants.map(function (x) { return '<li>' + esc(x.name) + ' <span class="text-muted">(' + (x.gender === 'P' ? 'Perempuan' : 'Laki-laki') + (x.id_number ? ', ' + esc(x.id_number) : '') + ')</span></li>'; }).join('') + '</ol>' +
             (b.notes ? '<div class="inv-label">Catatan</div><p>' + esc(b.notes) + '</p>' : '') +
             '<div class="inv-foot">Dokumen ini dihasilkan oleh sistem akademik UNPAM TRIP. Pembayaran bersifat simulasi (data uji), bukan bukti pembayaran yang sah.</div></div></article>' +
-            '<div class="text-center mt-4 no-print"><a href="open-trip.html" class="btn btn-outline-primary">Jelajahi trip lainnya</a></div></div></div>';
+            '<div class="text-center mt-4 no-print"><a href="/open-trip" class="btn btn-outline-primary">Jelajahi trip lainnya</a></div></div></div>';
     })();
 
     // ======================================================================
@@ -383,7 +386,7 @@
     // ======================================================================
     // FORM PENCARIAN BERANDA -> daftar Open Trip (q, date, people)
     // ======================================================================
-    $$('form[action$="open-trip.html"]').forEach(function (f) {
+    $$('form[action$="/open-trip"]').forEach(function (f) {
         f.addEventListener('submit', function () { $$('input,select', f).forEach(function (el) { if (el.name === 'people' || el.value === '') el.disabled = true; }); });
     });
 })();

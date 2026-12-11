@@ -2,14 +2,16 @@
 Input : tools/src/css/fa-full.css, tools/src/fonts/fa-*.woff2 (versi lengkap)
 Output: tools/src/css/fa.css, assets/fonts/fa-*.woff2 (subset)
 Jalankan dari root project:  python tools/fa_subset.py  (butuh fonttools: pip install fonttools brotli)"""
-import re, glob, subprocess, os, pathlib
+import re, glob, subprocess, os, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import routes
 
 
 def main():
     os.chdir(ROOT)
     used = set()
-    for f in glob.glob('*.html') + glob.glob('tools/src/js/*.js') + glob.glob('tools/src/css/app.css') + glob.glob('tools/src/css/base.css'):
+    for f in routes.html_files() + glob.glob('tools/src/js/*.js') + glob.glob('tools/src/css/app.css') + glob.glob('tools/src/css/base.css'):
         used |= set(re.findall(r'fa-[a-z0-9]+(?:-[a-z0-9]+)*', open(f, encoding='utf8').read()))
     css = open('tools/src/css/fa-full.css', encoding='utf8').read()
     BS = chr(92); cps = []

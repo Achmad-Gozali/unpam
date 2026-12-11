@@ -1,32 +1,970 @@
 {
-  "headers": [
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
     },
     {
-      "source": "/:page.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "source": "/open-trip.html",
+      "destination": "/open-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout.html",
+      "destination": "/checkout",
+      "statusCode": 301
+    },
+    {
+      "source": "/invoice.html",
+      "destination": "/invoice",
+      "statusCode": 301
+    },
+    {
+      "source": "/tentang-kami.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/about.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/kontak-kami.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/contact.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/private-trip.html",
+      "destination": "/private-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/private-trip.html",
+      "destination": "/private-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/wisata-indonesia.html",
+      "destination": "/explore-indonesia",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/explore-indonesia.html",
+      "destination": "/explore-indonesia",
+      "statusCode": 301
+    },
+    {
+      "source": "/kebijakan-privasi.html",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/syarat-ketentuan.html",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/terms.html",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/kebijakan-pengembalian-dana.html",
+      "destination": "/refund-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/refund-policy.html",
+      "destination": "/refund-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi.html",
+      "destination": "/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/index.html",
+      "destination": "/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel.html",
+      "destination": "/articles",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/index.html",
+      "destination": "/articles",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-bromo-sunrise-escape-2h1m.html",
+      "destination": "/trips/bromo-sunrise-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/bromo-sunrise-escape.html",
+      "destination": "/trips/bromo-sunrise-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-bromo-sunrise-escape-2h1m.html",
+      "destination": "/bookings/bromo-sunrise-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/bromo-sunrise-escape.html",
+      "destination": "/bookings/bromo-sunrise-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-ijen-blue-fire-trek-2h1m.html",
+      "destination": "/trips/ijen-blue-fire-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/ijen-blue-fire-trek.html",
+      "destination": "/trips/ijen-blue-fire-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-ijen-blue-fire-trek-2h1m.html",
+      "destination": "/bookings/ijen-blue-fire-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/ijen-blue-fire-trek.html",
+      "destination": "/bookings/ijen-blue-fire-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-karimunjawa-island-hopping-3h2m.html",
+      "destination": "/trips/karimunjawa-island-hopping",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/karimunjawa-island-hopping.html",
+      "destination": "/trips/karimunjawa-island-hopping",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-karimunjawa-island-hopping-3h2m.html",
+      "destination": "/bookings/karimunjawa-island-hopping",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/karimunjawa-island-hopping.html",
+      "destination": "/bookings/karimunjawa-island-hopping",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-nusa-penida-cliff-and-coast-3h2m.html",
+      "destination": "/trips/nusa-penida-cliff-and-coast",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/nusa-penida-cliff-and-coast.html",
+      "destination": "/trips/nusa-penida-cliff-and-coast",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-nusa-penida-cliff-and-coast-3h2m.html",
+      "destination": "/bookings/nusa-penida-cliff-and-coast",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/nusa-penida-cliff-and-coast.html",
+      "destination": "/bookings/nusa-penida-cliff-and-coast",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-labuan-bajo-komodo-voyage-3h2m.html",
+      "destination": "/trips/labuan-bajo-komodo-voyage",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/labuan-bajo-komodo-voyage.html",
+      "destination": "/trips/labuan-bajo-komodo-voyage",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-labuan-bajo-komodo-voyage-3h2m.html",
+      "destination": "/bookings/labuan-bajo-komodo-voyage",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/labuan-bajo-komodo-voyage.html",
+      "destination": "/bookings/labuan-bajo-komodo-voyage",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-raja-ampat-wayag-piaynemo-5h4m.html",
+      "destination": "/trips/raja-ampat-wayag-piaynemo",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/raja-ampat-wayag-piaynemo.html",
+      "destination": "/trips/raja-ampat-wayag-piaynemo",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-raja-ampat-wayag-piaynemo-5h4m.html",
+      "destination": "/bookings/raja-ampat-wayag-piaynemo",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/raja-ampat-wayag-piaynemo.html",
+      "destination": "/bookings/raja-ampat-wayag-piaynemo",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-danau-toba-samosir-heritage-3h2m.html",
+      "destination": "/trips/danau-toba-samosir-heritage",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/danau-toba-samosir-heritage.html",
+      "destination": "/trips/danau-toba-samosir-heritage",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-danau-toba-samosir-heritage-3h2m.html",
+      "destination": "/bookings/danau-toba-samosir-heritage",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/danau-toba-samosir-heritage.html",
+      "destination": "/bookings/danau-toba-samosir-heritage",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-sumba-savana-dan-weekuri-4h3m.html",
+      "destination": "/trips/sumba-savana-dan-weekuri",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/sumba-savana-dan-weekuri.html",
+      "destination": "/trips/sumba-savana-dan-weekuri",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-sumba-savana-dan-weekuri-4h3m.html",
+      "destination": "/bookings/sumba-savana-dan-weekuri",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/sumba-savana-dan-weekuri.html",
+      "destination": "/bookings/sumba-savana-dan-weekuri",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-lombok-tiga-gili-getaway-3h2m.html",
+      "destination": "/trips/lombok-tiga-gili-getaway",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/lombok-tiga-gili-getaway.html",
+      "destination": "/trips/lombok-tiga-gili-getaway",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-lombok-tiga-gili-getaway-3h2m.html",
+      "destination": "/bookings/lombok-tiga-gili-getaway",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/lombok-tiga-gili-getaway.html",
+      "destination": "/bookings/lombok-tiga-gili-getaway",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-wakatobi-reef-and-hoga-4h3m.html",
+      "destination": "/trips/wakatobi-reef-and-hoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/wakatobi-reef-and-hoga.html",
+      "destination": "/trips/wakatobi-reef-and-hoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-wakatobi-reef-and-hoga-4h3m.html",
+      "destination": "/bookings/wakatobi-reef-and-hoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/wakatobi-reef-and-hoga.html",
+      "destination": "/bookings/wakatobi-reef-and-hoga",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-baduy-dalam-trekking-2h1m.html",
+      "destination": "/trips/baduy-dalam-trekking",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/baduy-dalam-trekking.html",
+      "destination": "/trips/baduy-dalam-trekking",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-baduy-dalam-trekking-2h1m.html",
+      "destination": "/bookings/baduy-dalam-trekking",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/baduy-dalam-trekking.html",
+      "destination": "/bookings/baduy-dalam-trekking",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-derawan-maratua-jellyfish-escape-4h3m.html",
+      "destination": "/trips/derawan-maratua-jellyfish-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/derawan-maratua-jellyfish-escape.html",
+      "destination": "/trips/derawan-maratua-jellyfish-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-derawan-maratua-jellyfish-escape-4h3m.html",
+      "destination": "/bookings/derawan-maratua-jellyfish-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/derawan-maratua-jellyfish-escape.html",
+      "destination": "/bookings/derawan-maratua-jellyfish-escape",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-tana-toraja-tongkonan-journey-3h2m.html",
+      "destination": "/trips/tana-toraja-tongkonan-journey",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/tana-toraja-tongkonan-journey.html",
+      "destination": "/trips/tana-toraja-tongkonan-journey",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-tana-toraja-tongkonan-journey-3h2m.html",
+      "destination": "/bookings/tana-toraja-tongkonan-journey",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/tana-toraja-tongkonan-journey.html",
+      "destination": "/bookings/tana-toraja-tongkonan-journey",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-sabang-pulau-weh-explorer-3h2m.html",
+      "destination": "/trips/sabang-pulau-weh-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/sabang-pulau-weh-explorer.html",
+      "destination": "/trips/sabang-pulau-weh-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-sabang-pulau-weh-explorer-3h2m.html",
+      "destination": "/bookings/sabang-pulau-weh-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/sabang-pulau-weh-explorer.html",
+      "destination": "/bookings/sabang-pulau-weh-explorer",
+      "statusCode": 301
+    },
+    {
+      "source": "/trip-yogyakarta-borobudur-merapi-3h2m.html",
+      "destination": "/trips/yogyakarta-borobudur-merapi",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips/yogyakarta-borobudur-merapi.html",
+      "destination": "/trips/yogyakarta-borobudur-merapi",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking-yogyakarta-borobudur-merapi-3h2m.html",
+      "destination": "/bookings/yogyakarta-borobudur-merapi",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings/yogyakarta-borobudur-merapi.html",
+      "destination": "/bookings/yogyakarta-borobudur-merapi",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-gunung-bromo.html",
+      "destination": "/destinations/gunung-bromo",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/gunung-bromo.html",
+      "destination": "/destinations/gunung-bromo",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-karimunjawa.html",
+      "destination": "/destinations/karimunjawa",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/karimunjawa.html",
+      "destination": "/destinations/karimunjawa",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-nusa-penida.html",
+      "destination": "/destinations/nusa-penida",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/nusa-penida.html",
+      "destination": "/destinations/nusa-penida",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-labuan-bajo.html",
+      "destination": "/destinations/labuan-bajo",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/labuan-bajo.html",
+      "destination": "/destinations/labuan-bajo",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-raja-ampat.html",
+      "destination": "/destinations/raja-ampat",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/raja-ampat.html",
+      "destination": "/destinations/raja-ampat",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-danau-toba.html",
+      "destination": "/destinations/danau-toba",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/danau-toba.html",
+      "destination": "/destinations/danau-toba",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-lombok-dan-tiga-gili.html",
+      "destination": "/destinations/lombok-dan-tiga-gili",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/lombok-dan-tiga-gili.html",
+      "destination": "/destinations/lombok-dan-tiga-gili",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-wakatobi.html",
+      "destination": "/destinations/wakatobi",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/wakatobi.html",
+      "destination": "/destinations/wakatobi",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-suku-baduy.html",
+      "destination": "/destinations/suku-baduy",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/suku-baduy.html",
+      "destination": "/destinations/suku-baduy",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-derawan-dan-maratua.html",
+      "destination": "/destinations/derawan-dan-maratua",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/derawan-dan-maratua.html",
+      "destination": "/destinations/derawan-dan-maratua",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-tana-toraja.html",
+      "destination": "/destinations/tana-toraja",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/tana-toraja.html",
+      "destination": "/destinations/tana-toraja",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-sabang-pulau-weh.html",
+      "destination": "/destinations/sabang-pulau-weh",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/sabang-pulau-weh.html",
+      "destination": "/destinations/sabang-pulau-weh",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinasi-yogyakarta.html",
+      "destination": "/destinations/yogyakarta",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/yogyakarta.html",
+      "destination": "/destinations/yogyakarta",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari.html",
+      "destination": "/articles/panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari.html",
+      "destination": "/articles/panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-5-etika-snorkeling-agar-terumbu-karang-tetap-lestari.html",
+      "destination": "/articles/5-etika-snorkeling-agar-terumbu-karang-tetap-lestari",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/5-etika-snorkeling-agar-terumbu-karang-tetap-lestari.html",
+      "destination": "/articles/5-etika-snorkeling-agar-terumbu-karang-tetap-lestari",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru.html",
+      "destination": "/articles/menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru.html",
+      "destination": "/articles/menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-panduan-menjelajahi-bromo-untuk-pemula.html",
+      "destination": "/articles/panduan-menjelajahi-bromo-untuk-pemula",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/panduan-menjelajahi-bromo-untuk-pemula.html",
+      "destination": "/articles/panduan-menjelajahi-bromo-untuk-pemula",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-tujuh-destinasi-indonesia-wajib-masuk-bucket-list.html",
+      "destination": "/articles/tujuh-destinasi-indonesia-wajib-masuk-bucket-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/tujuh-destinasi-indonesia-wajib-masuk-bucket-list.html",
+      "destination": "/articles/tujuh-destinasi-indonesia-wajib-masuk-bucket-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-tips-mempersiapkan-open-trip-agar-nyaman.html",
+      "destination": "/articles/tips-mempersiapkan-open-trip-agar-nyaman",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/tips-mempersiapkan-open-trip-agar-nyaman.html",
+      "destination": "/articles/tips-mempersiapkan-open-trip-agar-nyaman",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-panduan-liburan-labuan-bajo.html",
+      "destination": "/articles/panduan-liburan-labuan-bajo",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/panduan-liburan-labuan-bajo.html",
+      "destination": "/articles/panduan-liburan-labuan-bajo",
+      "statusCode": 301
+    },
+    {
+      "source": "/artikel-pengalaman-menjelajah-raja-ampat.html",
+      "destination": "/articles/pengalaman-menjelajah-raja-ampat",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/pengalaman-menjelajah-raja-ampat.html",
+      "destination": "/articles/pengalaman-menjelajah-raja-ampat",
+      "statusCode": 301
+    },
+    {
+      "source": "/paket.html",
+      "destination": "/open-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/detail.html",
+      "destination": "/open-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/pesan.html",
+      "destination": "/open-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/tentang.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/kontak.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/trips",
+      "destination": "/open-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookings",
+      "destination": "/open-trip",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/open-trip",
+      "destination": "/open-trip.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/checkout.html"
+    },
+    {
+      "source": "/invoice",
+      "destination": "/invoice.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/pages/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/contact.html"
+    },
+    {
+      "source": "/private-trip",
+      "destination": "/pages/private-trip.html"
+    },
+    {
+      "source": "/explore-indonesia",
+      "destination": "/pages/explore-indonesia.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/pages/privacy-policy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/pages/terms.html"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/pages/refund-policy.html"
+    },
+    {
+      "source": "/destinations",
+      "destination": "/destinations/index.html"
+    },
+    {
+      "source": "/articles",
+      "destination": "/articles/index.html"
+    },
+    {
+      "source": "/trips/bromo-sunrise-escape",
+      "destination": "/trips/bromo-sunrise-escape.html"
+    },
+    {
+      "source": "/bookings/bromo-sunrise-escape",
+      "destination": "/bookings/bromo-sunrise-escape.html"
+    },
+    {
+      "source": "/trips/ijen-blue-fire-trek",
+      "destination": "/trips/ijen-blue-fire-trek.html"
+    },
+    {
+      "source": "/bookings/ijen-blue-fire-trek",
+      "destination": "/bookings/ijen-blue-fire-trek.html"
+    },
+    {
+      "source": "/trips/karimunjawa-island-hopping",
+      "destination": "/trips/karimunjawa-island-hopping.html"
+    },
+    {
+      "source": "/bookings/karimunjawa-island-hopping",
+      "destination": "/bookings/karimunjawa-island-hopping.html"
+    },
+    {
+      "source": "/trips/nusa-penida-cliff-and-coast",
+      "destination": "/trips/nusa-penida-cliff-and-coast.html"
+    },
+    {
+      "source": "/bookings/nusa-penida-cliff-and-coast",
+      "destination": "/bookings/nusa-penida-cliff-and-coast.html"
+    },
+    {
+      "source": "/trips/labuan-bajo-komodo-voyage",
+      "destination": "/trips/labuan-bajo-komodo-voyage.html"
+    },
+    {
+      "source": "/bookings/labuan-bajo-komodo-voyage",
+      "destination": "/bookings/labuan-bajo-komodo-voyage.html"
+    },
+    {
+      "source": "/trips/raja-ampat-wayag-piaynemo",
+      "destination": "/trips/raja-ampat-wayag-piaynemo.html"
+    },
+    {
+      "source": "/bookings/raja-ampat-wayag-piaynemo",
+      "destination": "/bookings/raja-ampat-wayag-piaynemo.html"
+    },
+    {
+      "source": "/trips/danau-toba-samosir-heritage",
+      "destination": "/trips/danau-toba-samosir-heritage.html"
+    },
+    {
+      "source": "/bookings/danau-toba-samosir-heritage",
+      "destination": "/bookings/danau-toba-samosir-heritage.html"
+    },
+    {
+      "source": "/trips/sumba-savana-dan-weekuri",
+      "destination": "/trips/sumba-savana-dan-weekuri.html"
+    },
+    {
+      "source": "/bookings/sumba-savana-dan-weekuri",
+      "destination": "/bookings/sumba-savana-dan-weekuri.html"
+    },
+    {
+      "source": "/trips/lombok-tiga-gili-getaway",
+      "destination": "/trips/lombok-tiga-gili-getaway.html"
+    },
+    {
+      "source": "/bookings/lombok-tiga-gili-getaway",
+      "destination": "/bookings/lombok-tiga-gili-getaway.html"
+    },
+    {
+      "source": "/trips/wakatobi-reef-and-hoga",
+      "destination": "/trips/wakatobi-reef-and-hoga.html"
+    },
+    {
+      "source": "/bookings/wakatobi-reef-and-hoga",
+      "destination": "/bookings/wakatobi-reef-and-hoga.html"
+    },
+    {
+      "source": "/trips/baduy-dalam-trekking",
+      "destination": "/trips/baduy-dalam-trekking.html"
+    },
+    {
+      "source": "/bookings/baduy-dalam-trekking",
+      "destination": "/bookings/baduy-dalam-trekking.html"
+    },
+    {
+      "source": "/trips/derawan-maratua-jellyfish-escape",
+      "destination": "/trips/derawan-maratua-jellyfish-escape.html"
+    },
+    {
+      "source": "/bookings/derawan-maratua-jellyfish-escape",
+      "destination": "/bookings/derawan-maratua-jellyfish-escape.html"
+    },
+    {
+      "source": "/trips/tana-toraja-tongkonan-journey",
+      "destination": "/trips/tana-toraja-tongkonan-journey.html"
+    },
+    {
+      "source": "/bookings/tana-toraja-tongkonan-journey",
+      "destination": "/bookings/tana-toraja-tongkonan-journey.html"
+    },
+    {
+      "source": "/trips/sabang-pulau-weh-explorer",
+      "destination": "/trips/sabang-pulau-weh-explorer.html"
+    },
+    {
+      "source": "/bookings/sabang-pulau-weh-explorer",
+      "destination": "/bookings/sabang-pulau-weh-explorer.html"
+    },
+    {
+      "source": "/trips/yogyakarta-borobudur-merapi",
+      "destination": "/trips/yogyakarta-borobudur-merapi.html"
+    },
+    {
+      "source": "/bookings/yogyakarta-borobudur-merapi",
+      "destination": "/bookings/yogyakarta-borobudur-merapi.html"
+    },
+    {
+      "source": "/destinations/gunung-bromo",
+      "destination": "/destinations/gunung-bromo.html"
+    },
+    {
+      "source": "/destinations/karimunjawa",
+      "destination": "/destinations/karimunjawa.html"
+    },
+    {
+      "source": "/destinations/nusa-penida",
+      "destination": "/destinations/nusa-penida.html"
+    },
+    {
+      "source": "/destinations/labuan-bajo",
+      "destination": "/destinations/labuan-bajo.html"
+    },
+    {
+      "source": "/destinations/raja-ampat",
+      "destination": "/destinations/raja-ampat.html"
+    },
+    {
+      "source": "/destinations/danau-toba",
+      "destination": "/destinations/danau-toba.html"
+    },
+    {
+      "source": "/destinations/lombok-dan-tiga-gili",
+      "destination": "/destinations/lombok-dan-tiga-gili.html"
+    },
+    {
+      "source": "/destinations/wakatobi",
+      "destination": "/destinations/wakatobi.html"
+    },
+    {
+      "source": "/destinations/suku-baduy",
+      "destination": "/destinations/suku-baduy.html"
+    },
+    {
+      "source": "/destinations/derawan-dan-maratua",
+      "destination": "/destinations/derawan-dan-maratua.html"
+    },
+    {
+      "source": "/destinations/tana-toraja",
+      "destination": "/destinations/tana-toraja.html"
+    },
+    {
+      "source": "/destinations/sabang-pulau-weh",
+      "destination": "/destinations/sabang-pulau-weh.html"
+    },
+    {
+      "source": "/destinations/yogyakarta",
+      "destination": "/destinations/yogyakarta.html"
+    },
+    {
+      "source": "/articles/panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari",
+      "destination": "/articles/panduan-packing-pendaki-pemula-untuk-trip-gunung-2-hari.html"
+    },
+    {
+      "source": "/articles/5-etika-snorkeling-agar-terumbu-karang-tetap-lestari",
+      "destination": "/articles/5-etika-snorkeling-agar-terumbu-karang-tetap-lestari.html"
+    },
+    {
+      "source": "/articles/menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru",
+      "destination": "/articles/menghemat-anggaran-liburan-mahasiswa-tanpa-mengorbankan-seru.html"
+    },
+    {
+      "source": "/articles/panduan-menjelajahi-bromo-untuk-pemula",
+      "destination": "/articles/panduan-menjelajahi-bromo-untuk-pemula.html"
+    },
+    {
+      "source": "/articles/tujuh-destinasi-indonesia-wajib-masuk-bucket-list",
+      "destination": "/articles/tujuh-destinasi-indonesia-wajib-masuk-bucket-list.html"
+    },
+    {
+      "source": "/articles/tips-mempersiapkan-open-trip-agar-nyaman",
+      "destination": "/articles/tips-mempersiapkan-open-trip-agar-nyaman.html"
+    },
+    {
+      "source": "/articles/panduan-liburan-labuan-bajo",
+      "destination": "/articles/panduan-liburan-labuan-bajo.html"
+    },
+    {
+      "source": "/articles/pengalaman-menjelajah-raja-ampat",
+      "destination": "/articles/pengalaman-menjelajah-raja-ampat.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!assets/).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/assets/css/site.:hash([0-9a-f]{8}).css",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/js/site.:hash([0-9a-f]{8}).js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/js/i18n-en.:hash([0-9a-f]{8}).js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/images/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

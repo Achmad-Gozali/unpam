@@ -2,7 +2,8 @@
 
 ## Alur kerja halaman
 Halaman HTML dibuat oleh `tools/build_site.py` dari website referensi (Laravel), lalu dipakai sebagai file statis.
-Untuk mengubah **teks/markup** satu halaman cukup edit file `.html`-nya. Untuk mengubah data massal (paket, destinasi),
+Letak berkas dan URL publik ditentukan satu tempat: `tools/routes.py` (folder `pages/`, `trips/`, `bookings/`, `destinations/`, `articles/`; URL bersih tanpa `.html`).
+Untuk mengubah **teks/markup** satu halaman cukup edit file `.html`-nya (tautan internal memakai URL bersih root-absolut, mis. `/trips/bromo-sunrise-escape`, aset `/assets/...`). Untuk mengubah data massal (paket, destinasi),
 jalankan ulang generator terhadap website referensi:
 
 ```
@@ -27,9 +28,10 @@ Destinasi tanpa paket dihapus (13 tersisa).
 
 **Catatan build (optimasi performa):** sumber CSS/JS ada di `tools/src/`. Situs memuat bundel berhash `assets/css/site.<hash>.css`, `assets/js/site.<hash>.js`, dan `assets/js/i18n-en.<hash>.js` (dibuat otomatis).
 - Regenerasi penuh (butuh situs referensi): `python tools/build_all.py` — pasca-proses otomatis berjalan di akhir.
-- Hanya pasca-proses HTML yang ada: `python tools/build_all.py --post-only` (urutan: `optimize_html` → `fa_subset` → `bundle`; aman dijalankan berulang).
+- Hanya pasca-proses HTML yang ada: `python tools/build_all.py --post-only` (urutan: `optimize_html` → `fa_subset` → `search_index` → `vercel_config` → `bundle` → `sitemap`; aman dijalankan berulang).
+- Uji lokal: `python tools/dev_server.py 5601` lalu `python tools/qa_playwright.py http://127.0.0.1:5601` (semua halaman, redirect 301, alur booking → invoice).
 - Varian gambar mobile: `python tools/make_variants.py`.
-- Cache (Vercel) diatur di `vercel.json`: HTML selalu revalidate; bundel berhash `immutable`; gambar dan font cache 1 hari + stale-while-revalidate (nama berkas tidak berhash).
+- `vercel.json` dihasilkan `tools/vercel_config.py` (jangan diedit manual): redirect 301 URL lama → URL baru (query terbawa), rewrite URL bersih → berkas, dan cache: HTML selalu revalidate; bundel berhash `immutable`; gambar dan font cache 1 hari + stale-while-revalidate (nama berkas tidak berhash).
 
 ## Penyimpanan data pengunjung (localStorage)
 `ut_bookings` (pesanan), `ut_seats` (kuota terpakai), `ut_inquiries` (Private Trip), `ut_lang` (bahasa).

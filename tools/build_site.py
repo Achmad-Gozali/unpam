@@ -6,11 +6,14 @@ Cara pakai (hanya perlu dijalankan ulang bila konten referensi berubah):
   1. Jalankan website referensi (php artisan serve -> http://127.0.0.1:8000).
   2. python tools/build_site.py
 
-Hasilnya HTML5 statis (tanpa framework). Interaksi ada di js/main.js,
-gaya di css/*.css. Halaman admin dan akun/dashboard sengaja tidak dibuat.
+Hasilnya HTML5 statis (tanpa framework) dengan struktur folder dan URL bersih sesuai tools/routes.py
+(trips/, bookings/, destinations/, articles/, pages/ + root). Interaksi ada di assets/js, gaya di assets/css.
+Halaman admin dan akun/dashboard sengaja tidak dibuat.
 """
 import json, os, re, sys, urllib.request, urllib.parse
 from bs4 import BeautifulSoup
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import routes   # struktur folder + URL bersih (sumber tunggal)
 
 SRC = os.environ.get('REF_URL', 'http://127.0.0.1:8000')
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -21,35 +24,35 @@ DATA = json.load(open(os.path.join(OUT, 'tools', 'data.json'), encoding='utf8'))
 
 LEGACY = {old: d['slug'] for d in DATA['destinations'] for old in json.loads(d['legacy_slugs'] or '[]')}
 
-STATIC = {
-    '': 'index.html', 'tours/open-trip/all': 'open-trip.html', 'open-trip': 'open-trip.html',
-    'destinasi': 'destinasi.html', 'wisata-indonesia': 'wisata-indonesia.html', 'private-trip': 'private-trip.html',
-    'tentang-kami': 'tentang-kami.html', 'kontak-kami': 'kontak-kami.html', 'artikel': 'artikel.html',
-    'kebijakan-privasi': 'kebijakan-privasi.html', 'syarat-ketentuan': 'syarat-ketentuan.html',
-    'kebijakan-pengembalian-dana': 'kebijakan-pengembalian-dana.html',
+STATIC = {   # path situs referensi -> URL bersih (lihat tools/routes.py)
+    '': '/', 'tours/open-trip/all': '/open-trip', 'open-trip': '/open-trip',
+    'destinasi': '/destinations', 'wisata-indonesia': '/explore-indonesia', 'private-trip': '/private-trip',
+    'tentang-kami': '/about', 'kontak-kami': '/contact', 'artikel': '/articles',
+    'kebijakan-privasi': '/privacy-policy', 'syarat-ketentuan': '/terms',
+    'kebijakan-pengembalian-dana': '/refund-policy',
 }
 
 
 def map_path(path):
-    """Path situs referensi -> nama berkas statis relatif."""
+    """Path situs referensi -> URL bersih situs statis (tanpa .html)."""
     p = path.strip('/')
     if p in STATIC: return STATIC[p]
     m = re.match(r'tours/open-trip/([^/]+)$', p)
-    if m: return f'trip-{m.group(1)}.html'
+    if m: return routes.trip_url(m.group(1))
     m = re.match(r'booking/([^/]+)$', p)
-    if m: return f'booking-{m.group(1)}.html'
+    if m: return routes.booking_url(m.group(1))
     m = re.match(r'destinasi/([^/]+)$', p)
-    if m: return f'destinasi-{LEGACY.get(m.group(1), m.group(1))}.html'
+    if m: return routes.destination_url(LEGACY.get(m.group(1), m.group(1)))
     m = re.match(r'artikel/([^/]+)$', p)
-    if m: return f'artikel-{m.group(1)}.html'
+    if m: return routes.article_url(m.group(1))
     m = re.match(r'checkout/([^/]+)$', p)
-    if m: return f'checkout.html?code={m.group(1)}'
+    if m: return f'/checkout?code={m.group(1)}'
     m = re.match(r'invoice/([^/]+)$', p)
-    if m: return f'invoice.html?code={m.group(1)}'
+    if m: return f'/invoice?code={m.group(1)}'
     m = re.match(r'build/assets/(.*\.(?:woff2|woff))$', p)
-    if m: return 'assets/fonts/' + re.sub(r'-[A-Za-z0-9_]{8}(\.woff2?)$', lambda x: x.group(1), m.group(1))
-    if p.startswith('images/'): return 'assets/' + p
-    if p == 'favicon.ico': return 'assets/images/logo/logo-unpam-xs.webp'
+    if m: return '/assets/fonts/' + re.sub(r'-[A-Za-z0-9_]{8}(\.woff2?)$', lambda x: x.group(1), m.group(1))
+    if p.startswith('images/'): return '/assets/' + p
+    if p == 'favicon.ico': return '/assets/images/logo/logo-unpam-xs.webp'
     return None
 
 
@@ -128,11 +131,11 @@ def transform(html, name, depth_assets=True):
     for t in head.find_all('meta', attrs={'name': 'csrf-token'}): t.decompose()
     for t in soup.find_all('script', attrs={'type': 'module'}): t.decompose()
     for t in soup.find_all('link', attrs={'rel': 'stylesheet'}): t.decompose()
-    head.append(soup.new_tag('link', rel='stylesheet', href='assets/css/site.css'))
-    sc = soup.new_tag('script', src='assets/js/site.js'); sc['defer'] = ''
+    head.append(soup.new_tag('link', rel='stylesheet', href='/assets/css/site.css'))
+    sc = soup.new_tag('script', src='/assets/js/site.js'); sc['defer'] = ''
     soup.body.append(sc)
     # favicon
-    for l in head.find_all('link', attrs={'rel': 'icon'}): l['href'] = 'assets/images/logo/logo-unpam-xs.webp'
+    for l in head.find_all('link', attrs={'rel': 'icon'}): l['href'] = '/assets/images/logo/logo-unpam-xs.webp'
     # input CSRF
     for i in soup.find_all('input', attrs={'name': '_token'}): i.decompose()
     for i in soup.find_all('input', attrs={'name': '_method'}): i.decompose()
@@ -174,6 +177,7 @@ def build_listing():
         s = BeautifulSoup(h, 'html.parser')
         cards += s.select('a.trip-row')
     trips = {t['slug']: t for t in DATA['trips']}
+    by_clean = {routes.clean_trip_slug(k): k for k in trips}
     html = rewrite_urls(first)
     soup, _ = transform(first, 'open-trip.html')
     grid = None
@@ -182,7 +186,7 @@ def build_listing():
     grid.clear()
     for c in cards:
         c = BeautifulSoup(rewrite_urls(str(c)), 'html.parser').a
-        slug = re.search(r'trip-(.+)\.html', c['href']).group(1)
+        slug = by_clean[c['href'].split('?')[0].rsplit('/', 1)[1]]   # /trips/<slug-bersih> -> slug data
         t = trips[slug]
         price = int(float(t['price_promo'] or t['price_normal']))
         dates = sorted(s['departure_date'] for s in t['schedules'])
@@ -213,9 +217,9 @@ def finish(soup, name, extra=None):
     out = str(soup)
     # teks statis di layout/halaman yang menyebut cakupan provinsi mengikuti data destinasi
     out = out.replace('38 provinsi', f'{N_PROV} provinsi')
-    out = re.sub(r'<script defer="" src="(assets/js/[^"]+)"></script>', lambda m: '<script defer src="' + m.group(1) + '"></script>', out)
+    out = re.sub(r'<script defer="" src="(/?assets/js/[^"]+)"></script>', lambda m: '<script defer src="' + m.group(1) + '"></script>', out)
     # url() di custom property (--hero dll.) di-resolve relatif ke css/app.css, bukan ke dokumen
-    out = re.sub(r"(--[\w-]+:\s*url\(['\"]?)assets/images/", lambda m: m.group(1) + '../images/', out)
+    out = re.sub(r"(--[\w-]+:\s*url\(['\"]?)/?assets/images/", lambda m: m.group(1) + '../images/', out)
     for a, b in (('data-bs-toggle', 'data-toggle'), ('data-bs-target', 'data-target'), ('data-bs-dismiss', 'data-dismiss'), ('data-bs-parent', 'data-parent')):
         out = out.replace(a, b)
     if not out.lstrip().lower().startswith('<!doctype'): out = '<!DOCTYPE html>\n' + out
@@ -224,15 +228,15 @@ def finish(soup, name, extra=None):
 
 def prune_broken_links(names):
     """Tautan 'Kuliner khas' (wisata-indonesia) ke destinasi yang tidak ada dibuang; kartu hidangan tetap tampil.
-    Tautan internal rusak lain hanya dilaporkan."""
-    have = set(names)
+    Tautan internal rusak lain hanya dilaporkan. `names` = berkas hasil build (relatif root)."""
+    have = {routes.url_for_file(n) for n in names}
     for name in names:
         path = os.path.join(OUT, name)
         soup = BeautifulSoup(open(path, encoding='utf8').read(), 'html.parser')
         changed = False
         for a in soup.find_all('a', href=True):
             target = a['href'].split('#')[0].split('?')[0]
-            if re.match(r'^(destinasi|trip|booking|artikel)-.+\.html$', target) and target not in have:
+            if re.match(r'^/(destinations|trips|bookings|articles)/[^/]+$', target) and target not in have:
                 if 'wi-more' in (a.get('class') or []):
                     a.decompose(); changed = True
                 else:
@@ -243,29 +247,34 @@ def prune_broken_links(names):
 
 def main():
     names = []
+    out = lambda url: routes.file_for_url(url)   # URL bersih -> berkas keluaran
     # halaman statis
-    simple = [('/', 'index.html'), ('/destinasi/', 'destinasi.html'), ('/wisata-indonesia/', 'wisata-indonesia.html'),
-              ('/private-trip/', 'private-trip.html'), ('/tentang-kami/', 'tentang-kami.html'), ('/kontak-kami/', 'kontak-kami.html'),
-              ('/artikel/', 'artikel.html'), ('/kebijakan-privasi/', 'kebijakan-privasi.html'),
-              ('/syarat-ketentuan/', 'syarat-ketentuan.html'), ('/kebijakan-pengembalian-dana/', 'kebijakan-pengembalian-dana.html')]
-    for url, name in simple:
-        soup, _ = transform(fetch(url), name)
+    simple = [('/', '/'), ('/destinasi/', '/destinations'), ('/wisata-indonesia/', '/explore-indonesia'),
+              ('/private-trip/', '/private-trip'), ('/tentang-kami/', '/about'), ('/kontak-kami/', '/contact'),
+              ('/artikel/', '/articles'), ('/kebijakan-privasi/', '/privacy-policy'),
+              ('/syarat-ketentuan/', '/terms'), ('/kebijakan-pengembalian-dana/', '/refund-policy')]
+    for src, url in simple:
+        name = out(url)
+        soup, _ = transform(fetch(src), name)
         finish(soup, name); names.append(name)
     # listing
     finish(build_listing(), 'open-trip.html'); names.append('open-trip.html')
     # detail trip + booking
     for t in DATA['trips']:
-        for pre, url in (('trip', f"/tours/open-trip/{t['slug']}/"), ('booking', f"/booking/{t['slug']}/")):
-            soup, _ = transform(fetch(url), f"{pre}-{t['slug']}.html")
-            finish(soup, f"{pre}-{t['slug']}.html"); names.append(f"{pre}-{t['slug']}.html")
+        for src, url in ((f"/tours/open-trip/{t['slug']}/", routes.trip_url(t['slug'])), (f"/booking/{t['slug']}/", routes.booking_url(t['slug']))):
+            name = out(url)
+            soup, _ = transform(fetch(src), name)
+            finish(soup, name); names.append(name)
     for d in DATA['destinations']:
-        soup, _ = transform(fetch(f"/destinasi/{d['slug']}/"), f"destinasi-{d['slug']}.html")
-        finish(soup, f"destinasi-{d['slug']}.html"); names.append(f"destinasi-{d['slug']}.html")
+        name = out(routes.destination_url(d['slug']))
+        soup, _ = transform(fetch(f"/destinasi/{d['slug']}/"), name)
+        finish(soup, name); names.append(name)
     # artikel: ambil slug dari halaman daftar
     arts = re.findall(r'href="' + re.escape(SRC) + r'/artikel/([^"/]+)', fetch('/artikel/'))
     for slug in dict.fromkeys(arts):
-        soup, _ = transform(fetch(f'/artikel/{slug}/'), f'artikel-{slug}.html')
-        finish(soup, f'artikel-{slug}.html'); names.append(f'artikel-{slug}.html')
+        name = out(routes.article_url(slug))
+        soup, _ = transform(fetch(f'/artikel/{slug}/'), name)
+        finish(soup, name); names.append(name)
     # shell checkout/invoice: kerangka (navbar, footer) dari halaman booking; isi dirender js/pages.js dari localStorage
     base = fetch(f"/booking/{DATA['trips'][0]['slug']}/")
     for name, title in (('checkout.html', 'Pembayaran - UNPAM TRIP'), ('invoice.html', 'Invoice - UNPAM TRIP')):
@@ -285,8 +294,8 @@ def main():
     print(len(names), 'halaman dibangun')
     # pasca-proses performa: HTML -> aset bundel berhash (urutan penting: optimize_html -> fa_subset -> bundle)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import optimize_html, fa_subset, bundle, search_index
-    optimize_html.run(); fa_subset.main(); search_index.main(); bundle.main()
+    import optimize_html, fa_subset, bundle, search_index, vercel_config, sitemap
+    optimize_html.run(); fa_subset.main(); search_index.main(); vercel_config.main(); bundle.main(); sitemap.main()
 
 
 if __name__ == '__main__':

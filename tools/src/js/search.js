@@ -1,7 +1,7 @@
 /* search.js - autocomplete / live search untuk kolom "Mau ke mana?" di Beranda (#s-q).
    Data: <script type="application/json" id="ut-search-data"> (dibuat tools/search_index.py dari tools/data.json).
    Cocok: awalan nama, awalan kata, dan sebagian teks; tanpa beda huruf besar/kecil & aksen. Navigasi: Atas/Bawah/Enter/Esc.
-   Bila tidak ada rekomendasi yang dipilih, Enter tetap mengirim formulir seperti semula (open-trip.html?q=...). */
+   Bila tidak ada rekomendasi yang dipilih, Enter tetap mengirim formulir seperti semula (/open-trip?q=...). */
 (function () {
     'use strict';
     var input = document.getElementById('s-q'), dataEl = document.getElementById('ut-search-data');

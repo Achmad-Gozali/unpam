@@ -25,3 +25,7 @@ credentials.json
 secrets.*
 # Claude Code local
 .claude/
+# Hasil build dokumentasi (dibuat ulang oleh docs/_build/*)
+docs/_build/**/panduan.html
+docs/_build/**/manual.html
+docs/_build/**/logo.png

@@ -1,14 +1,16 @@
 """Sisipkan indeks pencarian (destinasi + paket open trip) ke index.html untuk autocomplete kolom "Mau ke mana?".
 Sumber data: tools/data.json. Hasil: <script type="application/json" id="ut-search-data"> di index.html (idempotent).
 Dijalankan otomatis oleh build_all.py; manual: python tools/search_index.py"""
-import json, os, re, io
+import json, os, re, io, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import routes
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 CAT = {'alam': 'Wisata Alam', 'petualangan': 'Petualangan', 'bahari': 'Wisata Bahari', 'budaya': 'Budaya & Sejarah', 'pulau': 'Pulau & Pantai'}
 
 
 def thumb(path):
     sm = path.replace('.webp', '-sm.webp')
-    return 'assets/' + (sm if os.path.exists(os.path.join(ROOT, 'assets', sm)) else path)
+    return '/assets/' + (sm if os.path.exists(os.path.join(ROOT, 'assets', sm)) else path)
 
 
 def build():
@@ -16,14 +18,14 @@ def build():
     items = []
     for x in d['destinations']:
         if not x.get('is_published', 1): continue
-        url = 'destinasi-%s.html' % x['slug']
-        assert os.path.exists(os.path.join(ROOT, url)), url
+        url = routes.destination_url(x['slug'])
+        assert os.path.exists(os.path.join(ROOT, routes.file_for_url(url))), url
         items.append({'t': 'd', 'n': x['name'], 'p': x['province'], 'u': url, 'i': thumb(x['cover_image']),
                       'x': json.loads(x.get('attractions') or '[]')})
     for x in d['trips']:
         if not x.get('is_published', 1): continue
-        url = 'trip-%s.html' % x['slug']
-        assert os.path.exists(os.path.join(ROOT, url)), url
+        url = routes.trip_url(x['slug'])
+        assert os.path.exists(os.path.join(ROOT, routes.file_for_url(url))), url
         items.append({'t': 'p', 'n': x['name'], 'p': x['province'], 'u': url, 'i': thumb(x['cover_image']),
                       'x': [x.get('location') or '', x.get('city') or '', CAT.get(x['category'], x['category'])] + json.loads(x.get('destinations') or '[]')})
     return items

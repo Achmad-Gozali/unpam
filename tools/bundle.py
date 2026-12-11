@@ -1,8 +1,10 @@
 """Bangun aset produksi dari tools/src -> assets/css/site.<hash>.css, assets/js/site.<hash>.js, assets/js/i18n-en.<hash>.js.
 Nama berkas memuat hash isi (8 hex), jadi URL berubah setiap isi berubah dan aman di-cache `immutable`.
-Referensi di seluruh *.html ikut ditulis ulang. Butuh Node.js (esbuild lewat npx).
+Referensi di seluruh *.html (semua folder: pages/, trips/, ... lihat routes.html_files) ikut ditulis ulang. Butuh Node.js (esbuild lewat npx).
 Jalankan:  python tools/bundle.py"""
-import subprocess, pathlib, hashlib, re, os, glob
+import subprocess, pathlib, hashlib, re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import routes
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'tools' / 'src'
 HASHED = re.compile(r'^(site|i18n-en)\.[0-9a-f]{8}\.(css|js)$')
@@ -37,10 +39,10 @@ def main():
     js = emit('js', 'site', 'js', ';\n'.join(esbuild(sources[n], 'js').strip() for n in ['ui', 'app', 'hero-tint', 'pages', 'search', 'i18n']) + '\n')
     # tulis ulang referensi di HTML
     n = 0
-    for f in glob.glob(str(ROOT / '*.html')):
+    for f in (str(ROOT / r) for r in routes.html_files()):
         t = o = open(f, encoding='utf8', newline='').read()
-        t = re.sub(r'assets/css/site(?:\.[0-9a-f]{8})?\.css', 'assets/css/' + css, t)
-        t = re.sub(r'assets/js/site(?:\.[0-9a-f]{8})?\.js', 'assets/js/' + js, t)
+        t = re.sub(r'/?assets/css/site(?:\.[0-9a-f]{8})?\.css', '/assets/css/' + css, t)
+        t = re.sub(r'/?assets/js/site(?:\.[0-9a-f]{8})?\.js', '/assets/js/' + js, t)
         if t != o: open(f, 'w', encoding='utf8', newline='').write(t); n += 1
     print(css, js, en, '| HTML diperbarui:', n)
 
