@@ -285,8 +285,8 @@ def main():
     print(len(names), 'halaman dibangun')
     # pasca-proses performa: HTML -> aset bundel berhash (urutan penting: optimize_html -> fa_subset -> bundle)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import optimize_html, fa_subset, bundle
-    optimize_html.run(); fa_subset.main(); bundle.main()
+    import optimize_html, fa_subset, bundle, search_index
+    optimize_html.run(); fa_subset.main(); search_index.main(); bundle.main()
 
 
 if __name__ == '__main__':

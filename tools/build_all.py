@@ -1,14 +1,14 @@
 """Satu pintu build.
   python tools/build_all.py              # regenerasi HTML dari situs referensi (lihat build_site.py) + pasca-proses
   python tools/build_all.py --post-only  # hanya pasca-proses HTML yang sudah ada (tanpa situs referensi)
-Pasca-proses (urutan tetap): optimize_html -> fa_subset -> bundle (hash + tulis ulang referensi HTML)."""
+Pasca-proses (urutan tetap): optimize_html -> fa_subset -> search_index -> bundle (hash + tulis ulang referensi HTML)."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import optimize_html, fa_subset, bundle
+import optimize_html, fa_subset, bundle, search_index
 
 if __name__ == '__main__':
     if '--post-only' in sys.argv:
-        optimize_html.run(); fa_subset.main(); bundle.main()
+        optimize_html.run(); fa_subset.main(); search_index.main(); bundle.main()
     else:
         import build_site
         build_site.main()   # sudah memanggil pasca-proses di akhir

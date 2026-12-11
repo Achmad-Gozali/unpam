@@ -5,3 +5,24 @@
 .page-banner[style*="hero/home.webp"]{background-image:url(../images/hero/home-sm.webp)!important}
 .page-banner[style*="hero/listing.webp"]{background-image:url(../images/hero/listing-sm.webp)!important}
 }
+
+/* ===== Autocomplete pencarian Beranda ("Mau ke mana?") ===== */
+.hs-search .hs-search__field--q{position:relative}
+.hs-search .ac-panel{position:absolute;z-index:40;left:0;top:calc(100% + 8px);width:max(100%,380px);max-width:calc(100vw - 2rem);max-height:min(60vh,396px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:18px;padding:.4rem;box-shadow:0 22px 44px -14px rgba(60,75,30,.45),0 8px 18px rgba(0,0,0,.14);border:1px solid rgba(107,125,64,.18);text-transform:none;letter-spacing:0}
+.hs-search .ac-panel[hidden]{display:none}
+.hs-search .ac-group{padding:.55rem .7rem .25rem;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7d40}
+.hs-search .ac-opt{display:flex;align-items:center;gap:.75rem;padding:.5rem .6rem;border-radius:12px;color:#2b3320;text-decoration:none}
+.hs-search .ac-opt:hover,.hs-search .ac-opt.is-active{background:#f1f5e4;color:#2b3320}
+.hs-search .ac-opt.is-active{box-shadow:inset 0 0 0 2px #819554}
+.hs-search .ac-opt img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#e9eedb}
+.hs-search .ac-txt{min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.hs-search .ac-name{font-weight:700;font-size:.95rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-search .ac-name mark{background:rgba(247,224,138,.85);color:inherit;padding:0 1px;border-radius:3px}
+.hs-search .ac-meta{display:flex;align-items:center;gap:.5rem;font-size:.76rem;color:#666;min-width:0}
+.hs-search .ac-prov{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-search .ac-tag{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.04em;padding:.1rem .5rem;border-radius:99px;background:#e9eedb;color:#55662f}
+.hs-search .ac-tag--p{background:#fbe9c9;color:#8a4d0e}
+.hs-search .ac-empty{display:flex;flex-direction:column;gap:.2rem;padding:.9rem .8rem;color:#555;font-size:.85rem}
+.hs-search .ac-empty strong{color:#2b3320;overflow-wrap:anywhere}
+@media(max-width:575.98px){.hs-search .ac-panel{width:100%;max-height:min(52vh,340px)}.hs-search .ac-opt{padding:.55rem .5rem}}
+@media(prefers-reduced-motion:no-preference){.hs-search .ac-panel:not([hidden]){animation:acIn .14s ease-out}@keyframes acIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}

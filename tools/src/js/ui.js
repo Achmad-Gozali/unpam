@@ -14,7 +14,8 @@ window.UT_T = {
         tripsFound: '<strong>:n</strong> trip ditemukan', showingRange: '· menampilkan :a–:b', pageOf: 'Halaman :p dari :n',
         prev: '&laquo; Sebelumnya', next: 'Berikutnya &raquo;', showingResults: 'Menampilkan <span class="fw-semibold">:a</span> sampai <span class="fw-semibold">:b</span> dari <span class="fw-semibold">:t</span> hasil',
         noResult: 'Tidak ada trip yang cocok', noResultHint: 'Coba ubah kata kunci atau atur ulang filter.', resetFilter: 'Atur ulang filter',
-        expired: 'Waktu habis', seatsLeft: 'Sisa :n kursi', full: 'Penuh', people: ':n orang', payBtn: 'Bayar :amount (Simulasi)'
+        expired: 'Waktu habis', seatsLeft: 'Sisa :n kursi', full: 'Penuh', people: ':n orang', payBtn: 'Bayar :amount (Simulasi)',
+        acLabel: 'Rekomendasi pencarian', acDest: 'Destinasi', acTrip: 'Paket Open Trip', acTrips: 'Paket Open Trip', acNone: 'Tidak ada hasil untuk', acNoneHint: 'Coba kata lain, misalnya nama destinasi atau provinsi.', acCount: ':n rekomendasi tersedia'
     },
     en: {
         less: 'Show less', more: 'Read more', pickProvince: 'Choose Province', nProvinces: ':n provinces',
@@ -24,7 +25,8 @@ window.UT_T = {
         tripsFound: '<strong>:n</strong> trips found', showingRange: '· showing :a–:b', pageOf: 'Page :p of :n',
         prev: '&laquo; Previous', next: 'Next &raquo;', showingResults: 'Showing <span class="fw-semibold">:a</span> to <span class="fw-semibold">:b</span> of <span class="fw-semibold">:t</span> results',
         noResult: 'No matching trips', noResultHint: 'Try changing your keywords or reset the filters.', resetFilter: 'Reset filters',
-        expired: 'Time is up', seatsLeft: ':n seats left', full: 'Full', people: ':n people', payBtn: 'Pay :amount (Simulation)'
+        expired: 'Time is up', seatsLeft: ':n seats left', full: 'Full', people: ':n people', payBtn: 'Pay :amount (Simulation)',
+        acLabel: 'Search suggestions', acDest: 'Destination', acTrip: 'Open Trip package', acTrips: 'Open Trip packages', acNone: 'No results for', acNoneHint: 'Try another word, such as a destination or province name.', acCount: ':n suggestions available'
     }
 };
 window.T = function (key, fallback, vars) {

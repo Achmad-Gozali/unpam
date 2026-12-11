@@ -32,9 +32,9 @@ def main():
     en = emit('js', 'i18n-en', 'js', esbuild(read('js', 'i18n-en.js'), 'js'))
     i18n = read('js', 'i18n.js')
     assert "assets/js/i18n-en.js" in i18n
-    sources = {n: read('js', f'{n}.js') for n in ['ui', 'app', 'hero-tint', 'pages']}
+    sources = {n: read('js', f'{n}.js') for n in ['ui', 'app', 'hero-tint', 'pages', 'search']}
     sources['i18n'] = i18n.replace('assets/js/i18n-en.js', 'assets/js/' + en)
-    js = emit('js', 'site', 'js', ';\n'.join(esbuild(sources[n], 'js').strip() for n in ['ui', 'app', 'hero-tint', 'pages', 'i18n']) + '\n')
+    js = emit('js', 'site', 'js', ';\n'.join(esbuild(sources[n], 'js').strip() for n in ['ui', 'app', 'hero-tint', 'pages', 'search', 'i18n']) + '\n')
     # tulis ulang referensi di HTML
     n = 0
     for f in glob.glob(str(ROOT / '*.html')):
